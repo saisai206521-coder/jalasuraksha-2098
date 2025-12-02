@@ -18,6 +18,13 @@ const assetIcons = {
     'Valve': Settings,
     'Borewell': Settings,
     'Pipeline': Info,
+    'Motor': Settings,
+    'Storage Tank': Waves,
+    'Flow Meter': Info,
+    'Treatment Unit': Info,
+    'Chlorination Unit': Info,
+    'Distribution Line': Info,
+    'Source': Info,
 } as const;
 
 export function AssetCard({ asset, onDeactivate }: { asset: Asset, onDeactivate: (assetId: string) => void }) {

@@ -56,9 +56,13 @@ export default function AssetEditPage() {
                 ...values,
                 is_active: true,
             };
-            // In a real app, this would call a global state update function passed via props/context
-            // For now, we just log it and redirect. The parent page handles the state.
-            console.log("New Asset Created:", newAsset);
+            // This is a temporary solution for client-side state management.
+            // In a real app, this would trigger a global state update or re-fetch.
+            try {
+                localStorage.setItem('newly_created_asset', JSON.stringify(newAsset));
+            } catch (error) {
+                console.error("Could not save to localStorage", error);
+            }
         }
 
         toast({
