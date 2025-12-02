@@ -8,8 +8,8 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import { VerificationList, Task } from '@/components/dashboard/verification-list';
-import { leakageReports as initialReports } from '@/lib/placeholder-data';
+import { VerificationList } from '@/components/dashboard/verification-list';
+import { leakageReports as initialReports, type Task } from '@/lib/placeholder-data';
 import { useFirebase } from '@/firebase';
 
 
