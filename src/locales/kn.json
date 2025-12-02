@@ -1,4 +1,3 @@
-
 {
     "welcome_title": "ಜಲ ಸುರಕ್ಷಾಗೆ ಸ್ವಾಗತ",
     "app_subtitle": "ಗ್ರಾಮೀಣ ನೀರು ಸರಬರಾಜು",
@@ -30,7 +29,7 @@
     "logging_out_button": "ಲಾಗ್ ಔట్ ಆಗುತ್ತಿದೆ...",
     "nav_dashboard": "ಡ್ಯಾഷ്బోర్డ్",
     "nav_supply_management": "ಸರಬರಾಜು ನಿರ್ವಹಣೆ",
-    "nav_operator_management": "ಆಪರೇಟರ್ ನಿರ್ವಹಣೆ",
+    "nav_asset_directory": "ಆಸ್ತಿ ಡೈರೆಕ್ಟರಿ",
     "nav_operator_profile": "ಆಪರೇಟರ್ ಪ್ರೊಫೈಲ್",
     "nav_alerts": "ಎಚ್ಚರಿಕೆಗಳು",
     "nav_pump_status": "ಪಂಪ್ ಸ್ಥಿತಿ",

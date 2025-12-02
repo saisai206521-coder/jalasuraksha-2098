@@ -1,4 +1,3 @@
-
 import type { LucideIcon } from 'lucide-react';
 import {
   LayoutDashboard,
@@ -26,6 +25,7 @@ import {
   LifeBuoy,
   BookOpen,
   CalendarClock,
+  Package,
 } from 'lucide-react';
 
 export type NavItem = {
@@ -62,8 +62,8 @@ export const roles: Record<
     name: 'Gram Panchayat Head',
     permissions: [
       '/dashboard',
-      '/operator-management',
-      '/operator-management/edit/[id]',
+      '/asset-directory',
+      '/asset-directory/edit/[id]',
       '/supply-management',
       '/all-village-pumps',
       '/all-village-water-levels',
@@ -90,7 +90,7 @@ export const roles: Record<
 
 export const allNavItems: NavItem[] = [
   { path: '/dashboard', title: 'Dashboard', icon: LayoutDashboard, translationKey: 'nav_dashboard' },
-  { path: '/operator-management', title: 'Operator Management', icon: Users, translationKey: 'nav_operator_management' },
+  { path: '/asset-directory', title: 'Asset Directory', icon: Package, translationKey: 'nav_asset_directory' },
   { path: '/supply-management', title: 'Supply Management', icon: CalendarClock, translationKey: 'nav_supply_management' },
   { path: '/operator-profile', title: 'Operator Profile', icon: Settings, translationKey: 'nav_operator_profile' },
   { path: '/pump-status', title: 'Pump Status', icon: Power, translationKey: 'nav_pump_status' },
@@ -160,7 +160,7 @@ export const getNavItemsForRole = (role: UserRole): NavItem[] => {
 
   // Sort GP Head nav items
   if (role === 'gp_head') {
-    const order = ['/dashboard', '/supply-management', '/operator-management', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'];
+    const order = ['/dashboard', '/supply-management', '/asset-directory', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'];
     navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
   }
 

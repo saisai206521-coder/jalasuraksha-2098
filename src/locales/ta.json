@@ -1,4 +1,3 @@
-
 {
     "welcome_title": "ஜல சுரக்ஷாவுக்கு வரவேற்கிறோம்",
     "app_subtitle": "கிராமப்புற நீர் வழங்கல்",
@@ -30,7 +29,7 @@
     "logging_out_button": "வெளியேறுகிறது...",
     "nav_dashboard": "டாஷ்போர்டு",
     "nav_supply_management": "விநியோக மேலாண்மை",
-    "nav_operator_management": "ஆபரேட்டர் மேலாண்மை",
+    "nav_asset_directory": "சொத்து அடைவு",
     "nav_operator_profile": "ஆபரேட்டர் சுயவிவரம்",
     "nav_alerts": "எச்சரிக்கைகள்",
     "nav_pump_status": "பம்ப் நிலைகள்",

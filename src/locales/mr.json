@@ -1,4 +1,3 @@
-
 {
     "welcome_title": "जल सुरक्षा मध्ये आपले स्वागत आहे",
     "app_subtitle": "ग्रामीण पाणीपुरवठा",
@@ -30,7 +29,7 @@
     "logging_out_button": "लॉग आउट करत आहे...",
     "nav_dashboard": "डॅशबोर्ड",
     "nav_supply_management": "पुरवठा व्यवस्थापन",
-    "nav_operator_management": "ऑपरेटर व्यवस्थापन",
+    "nav_asset_directory": "अ‍ॅसेट डिरेक्टरी",
     "nav_operator_profile": "ऑपरेटर प्रोफाइल",
     "nav_alerts": "अ‍ॅलर्ट",
     "nav_pump_status": "पंप स्थिती",

@@ -1,4 +1,3 @@
-
 {
     "welcome_title": "Welcome to Jala Suraksha",
     "app_subtitle": "Rural Water Supply",
@@ -30,7 +29,7 @@
     "logging_out_button": "Logging out...",
     "nav_dashboard": "Dashboard",
     "nav_supply_management": "Supply Management",
-    "nav_operator_management": "Operator Management",
+    "nav_asset_directory": "Asset Directory",
     "nav_operator_profile": "Operator Profile",
     "nav_alerts": "Alerts",
     "nav_pump_status": "Pump Status",
