@@ -55,7 +55,7 @@ export const roles: Record<
       '/map',
       '/photo-locator',
       '/profile',
-      '/assessment-analysis'
+      '/assessment-analysis',
     ],
   },
   gp_head: {
@@ -68,6 +68,7 @@ export const roles: Record<
       '/all-village-water-levels',
       '/water-quality-inspection',
       '/leakage-approvals',
+      '/leakage-approvals/[id]',
       '/atlas',
       '/map',
       '/analysis',
@@ -78,7 +79,7 @@ export const roles: Record<
   },
   engineer: {
     name: 'Block/District Engineer',
-    permissions: ['/dashboard', '/atlas', '/map', '/alerts', '/analysis', '/photo-locator', '/profile', '/leakage-approvals', '/reports'],
+    permissions: ['/dashboard', '/atlas', '/map', '/alerts', '/analysis', '/photo-locator', '/profile', '/leakage-approvals', '/leakage-approvals/[id]', '/reports'],
   },
   public_user: {
     name: 'Public User',
@@ -129,7 +130,7 @@ export const getNavItemsForRole = (role: UserRole): NavItem[] => {
       if (item.path === '/profile') return false;
       
       // Do not show the 'new issue' or 'report' pages in the nav, they are accessed from other pages
-      if (item.path.endsWith('/new') || item.path.endsWith('/report') || item.path.includes('/edit/')) return false;
+      if (item.path.endsWith('/new') || item.path.endsWith('/report') || item.path.includes('/edit/') || item.path.includes('[id]')) return false;
       
       if (item.path.startsWith('/support/')) return false;
 
@@ -160,6 +161,11 @@ export const getNavItemsForRole = (role: UserRole): NavItem[] => {
   if (role === 'gp_head') {
     const order = ['/dashboard', '/supply-management', '/operator-management', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'];
     navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
+  }
+
+  if(role === 'engineer') {
+    const order = ['/dashboard', '/atlas', '/alerts', '/analysis', '/leakage-approvals', '/reports', '/photo-locator'];
+    navItems.sort((a,b) => order.indexOf(a.path) - order.indexOf(b.path));
   }
 
   return navItems;
