@@ -25,6 +25,7 @@ import {
   Megaphone,
   LifeBuoy,
   BookOpen,
+  CalendarClock,
 } from 'lucide-react';
 
 export type NavItem = {
@@ -48,13 +49,13 @@ export const roles: Record<
       '/pump-status',
       '/water-level',
       '/water-quality-inspection',
-      '/assessment-analysis',
       '/leakage-reporting',
       '/maintenance',
       '/atlas',
       '/map',
       '/photo-locator',
       '/profile',
+      '/assessment-analysis'
     ],
   },
   gp_head: {
@@ -62,6 +63,7 @@ export const roles: Record<
     permissions: [
       '/dashboard',
       '/operator-management',
+      '/supply-management',
       '/all-village-pumps',
       '/all-village-water-levels',
       '/water-quality-inspection',
@@ -87,6 +89,7 @@ export const roles: Record<
 export const allNavItems: NavItem[] = [
   { path: '/dashboard', title: 'Dashboard', icon: LayoutDashboard, translationKey: 'nav_dashboard' },
   { path: '/operator-management', title: 'Operator Management', icon: Users, translationKey: 'nav_operator_management' },
+  { path: '/supply-management', title: 'Supply Management', icon: CalendarClock, translationKey: 'nav_supply_management' },
   { path: '/operator-profile', title: 'Operator Profile', icon: Settings, translationKey: 'nav_operator_profile' },
   { path: '/pump-status', title: 'Pump Status', icon: Power, translationKey: 'nav_pump_status' },
   { path: '/water-level', title: 'Water Level', icon: Waves, translationKey: 'nav_water_level' },
@@ -117,7 +120,7 @@ export const allNavItems: NavItem[] = [
 // Updated to filter out the now-removed atlas page for relevant roles
 export const getNavItemsForRole = (role: UserRole): NavItem[] => {
   const allowedPaths = roles[role].permissions;
-  return allNavItems.filter((item) => {
+  const navItems = allNavItems.filter((item) => {
       // Hide the fullscreen map link from the sidebar nav itself, but keep the permission
       if (item.path === '/map') return false;
 
@@ -152,4 +155,12 @@ export const getNavItemsForRole = (role: UserRole): NavItem[] => {
 
       return allowedPaths.includes(item.path)
   });
+
+  // Sort GP Head nav items
+  if (role === 'gp_head') {
+    const order = ['/dashboard', '/supply-management', '/operator-management', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'];
+    navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
+  }
+
+  return navItems;
 };

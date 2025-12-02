@@ -29,6 +29,7 @@
     "logout_button": "Log out",
     "logging_out_button": "Logging out...",
     "nav_dashboard": "Dashboard",
+    "nav_supply_management": "Supply Management",
     "nav_operator_management": "Operator Management",
     "nav_operator_profile": "Operator Profile",
     "nav_alerts": "Alerts",

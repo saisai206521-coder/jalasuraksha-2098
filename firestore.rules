@@ -104,6 +104,12 @@ service cloud.firestore {
           match /panchayats/{panchayatId} {
             allow list, get: if isSignedIn();
 
+            // Schedules can only be modified by a GP Head
+            match /supplySchedules/{scheduleId} {
+               allow list, get: if isOfficial();
+               allow write: if hasRole('gp_head');
+            }
+
             // Allow reads on all collections within a panchayat (pipelines, markers, etc.)
             match /{collection}/{docId} {
               allow get, list: if isSignedIn();
