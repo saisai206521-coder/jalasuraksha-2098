@@ -1,0 +1,72 @@
+'use client';
+
+import React from 'react';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { formatDistanceToNow } from 'date-fns';
+import { Clock, CheckCircle, XCircle, Wrench, Repeat, MessageSquare } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import Link from 'next/link';
+import type { Task } from '@/lib/placeholder-data';
+
+
+const statusConfig = {
+    'Pending Approval': { variant: 'default', icon: Clock, label: 'Pending Approval' },
+    'Approved': { variant: 'secondary', icon: CheckCircle, label: 'Approved' },
+    'Rejected': { variant: 'destructive', icon: XCircle, label: 'Rejected' },
+    'In Progress': { variant: 'default', icon: Wrench, label: 'Repair In Progress' },
+    'Resolved': { variant: 'default', icon: CheckCircle, label: 'Pending Verification' },
+    'Closed': { variant: 'outline', icon: CheckCircle, label: 'Verified & Closed' },
+    'Rework': { variant: 'destructive', icon: Repeat, label: 'Rework Required' },
+} as const;
+
+
+function VerificationCard({ task }: { task: Task; }) {
+    const config = statusConfig[task.status];
+    
+    return (
+        <Link href={`/leakage-approvals/${task.id}`}>
+            <Card className="cursor-pointer hover:border-primary transition-all">
+                <CardHeader className="p-4">
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <CardTitle className="text-base">{task.manualLocationDescription}</CardTitle>
+                            <CardDescription>By {task.operatorName}</CardDescription>
+                        </div>
+                        <Badge variant={config.variant} className="flex items-center gap-1.5 whitespace-nowrap">
+                            <config.icon className="h-3.5 w-3.5" />
+                            {config.label}
+                        </Badge>
+                    </div>
+                </CardHeader>
+                <CardContent className="p-4 pt-0 text-sm text-muted-foreground">
+                    <p>Reported {formatDistanceToNow(new Date(task.reportedAt), { addSuffix: true })}</p>
+                </CardContent>
+            </Card>
+        </Link>
+    );
+}
+
+export function VerificationList({ tasks }: { tasks: Task[]; }) {
+    if (tasks.length === 0) {
+        return (
+            <div className="h-48 flex flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center">
+                <MessageSquare className="h-12 w-12 text-muted-foreground" />
+                <p className="mt-4 text-sm font-medium text-muted-foreground">No tasks are currently pending verification.</p>
+                <p className="text-xs text-muted-foreground">Completed tasks from operators will appear here.</p>
+            </div>
+        );
+    }
+    
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {tasks.map((task) => <VerificationCard key={task.id} task={task} />)}
+        </div>
+    )
+}
