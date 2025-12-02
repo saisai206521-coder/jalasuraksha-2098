@@ -143,21 +143,3 @@ export const PredictWaterLevelOutputSchema = z.object({
 export type PredictWaterLevelOutput = z.infer<
   typeof PredictWaterLevelOutputSchema
 >;
-
-// Schemas for analyzeWaterSampleImage flow
-export const AnalyzeWaterSampleImageInputSchema = z.object({
-  photoDataUri: z
-    .string()
-    .describe(
-      "A photo of a water sample or test strip, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
-});
-export type AnalyzeWaterSampleImageInput = z.infer<typeof AnalyzeWaterSampleImageInputSchema>;
-
-export const AnalyzeWaterSampleImageOutputSchema = z.object({
-  interpretation: z.string().describe('A likely interpretation of the visual indicators in the image (e.g., "High turbidity detected", "Test strip indicates high pH").'),
-  recommendation: z.string().describe('A simple, actionable safety recommendation for the user (e.g., "Boil water before drinking", "Avoid consumption and wait for official test").'),
-});
-export type AnalyzeWaterSampleImageOutput = z.infer<
-  typeof AnalyzeWaterSampleImageOutputSchema
->;
