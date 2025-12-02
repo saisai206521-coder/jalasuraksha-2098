@@ -101,7 +101,6 @@ export const allNavItems: NavItem[] = [
   { path: '/assessment-analysis', title: 'Assessment Analysis', icon: BarChart3, translationKey: 'nav_assessment_analysis' },
   { path: '/leakage-reporting', title: 'Leakage Reporting', icon: ShieldAlert, translationKey: 'nav_leakage_reporting' },
   { path: '/leakage-approvals', title: 'Work Verification', icon: CheckSquare, translationKey: 'nav_work_verification' },
-  { path: '/maintenance', title: 'Daily Logbook & Tasks', icon: Wrench, translationKey: 'nav_maintenance' },
   { path: '/analysis', title: 'Weekly Analysis', icon: BarChart3, translationKey: 'nav_analysis' },
   { path: '/reports', title: 'Reports & Documents', icon: FileText, translationKey: 'nav_reports'},
   { path: '/atlas', title: 'Atlas (GIS)', icon: Map, translationKey: 'nav_atlas' },
