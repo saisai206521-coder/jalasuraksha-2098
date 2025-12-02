@@ -16,7 +16,8 @@ import { I18nProvider } from '@/components/i18n/i18n-provider';
 async function getAuthenticatedUser(): Promise<User | null> {
     try {
         const { auth } = getFirebaseAdmin();
-        const sessionCookie = cookies().get('session')?.value;
+        const cookieStore = cookies();
+        const sessionCookie = cookieStore.get('session')?.value;
         if (!sessionCookie) return null;
 
         const decodedToken = await auth.verifySessionCookie(sessionCookie, true);
