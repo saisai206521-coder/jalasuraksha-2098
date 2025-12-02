@@ -30,6 +30,7 @@
     "nav_dashboard": "Dashboard",
     "nav_supply_management": "Supply Management",
     "nav_asset_directory": "Asset Directory",
+    "nav_gp_logbook": "GP Logbook",
     "nav_operator_profile": "Operator Profile",
     "nav_alerts": "Alerts",
     "nav_pump_status": "Pump Status",

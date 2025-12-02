@@ -64,6 +64,7 @@ export const roles: Record<
       '/dashboard',
       '/asset-directory',
       '/asset-directory/edit/[id]',
+      '/gp-logbook',
       '/supply-management',
       '/all-village-pumps',
       '/all-village-water-levels',
@@ -91,6 +92,7 @@ export const roles: Record<
 export const allNavItems: NavItem[] = [
   { path: '/dashboard', title: 'Dashboard', icon: LayoutDashboard, translationKey: 'nav_dashboard' },
   { path: '/asset-directory', title: 'Asset Directory', icon: Package, translationKey: 'nav_asset_directory' },
+  { path: '/gp-logbook', title: 'GP Logbook', icon: ClipboardList, translationKey: 'nav_gp_logbook' },
   { path: '/supply-management', title: 'Supply Management', icon: CalendarClock, translationKey: 'nav_supply_management' },
   { path: '/operator-profile', title: 'Operator Profile', icon: Settings, translationKey: 'nav_operator_profile' },
   { path: '/pump-status', title: 'Pump Status', icon: Power, translationKey: 'nav_pump_status' },
@@ -159,7 +161,7 @@ export const getNavItemsForRole = (role: UserRole): NavItem[] => {
 
   // Sort GP Head nav items
   if (role === 'gp_head') {
-    const order = ['/dashboard', '/supply-management', '/asset-directory', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'];
+    const order = ['/dashboard', '/supply-management', '/asset-directory', '/gp-logbook', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'];
     navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
   }
 
