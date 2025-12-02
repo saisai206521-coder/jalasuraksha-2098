@@ -1,4 +1,4 @@
-import type { Task } from "@/components/dashboard/task-list";
+import type { Task as LeakageTask } from "@/components/dashboard/leakage-report-list";
 import {
   AlertTriangle,
   Droplet,
@@ -99,7 +99,7 @@ export const maintenanceTaskData: MaintenanceTask[] = [
     { id: 'MNT-105', title: 'Low pressure at public tap', area: 'Chettipalayam Center', village: 'Chettipalayam', status: 'Todo', assignedTo: 'Unassigned', reportedOn: '2024-07-30', priority: 'Medium' },
 ];
 
-export const leakageReports: Task[] = [
+export const leakageReports: LeakageTask[] = [
   {
     id: 'LEAK-001',
     operatorId: 'OP-01',
@@ -112,6 +112,7 @@ export const leakageReports: Task[] = [
     status: 'Resolved', // Changed to Resolved for verification
     reportedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
     repairEndedAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+    evidencePhotos: ['https://picsum.photos/seed/leakfixed1/300/200']
   },
   {
     id: 'LEAK-002',
@@ -140,6 +141,7 @@ export const leakageReports: Task[] = [
     approvedAt: new Date(Date.now() - 3.5 * 60 * 60 * 1000).toISOString(),
     repairStartedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
     repairEndedAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    evidencePhotos: ['https://picsum.photos/seed/leakfixed2/300/200']
   },
   {
     id: 'LEAK-004',
