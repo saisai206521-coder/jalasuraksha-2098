@@ -49,7 +49,7 @@ export const roles: Record<
       '/pump-status',
       '/water-level',
       '/water-quality-inspection',
-      '/leakage-reporting',
+      '/leakage-reporting', // This is now 'My Tasks'
       '/maintenance',
       '/atlas',
       '/map',
@@ -69,7 +69,7 @@ export const roles: Record<
       '/all-village-pumps',
       '/all-village-water-levels',
       '/water-quality-inspection',
-      '/leakage-approvals',
+      '/leakage-approvals', // This is now 'Work Verification'
       '/leakage-approvals/[id]',
       '/atlas',
       '/map',
@@ -101,7 +101,7 @@ export const allNavItems: NavItem[] = [
   { path: '/all-village-water-levels', title: 'All Village Water Levels', icon: Waves, translationKey: 'nav_all_village_water_levels'},
   { path: '/water-quality-inspection', title: 'Water Quality Inspection', icon: Droplets, translationKey: 'nav_water_quality_inspection' },
   { path: '/assessment-analysis', title: 'Assessment Analysis', icon: BarChart3, translationKey: 'nav_assessment_analysis' },
-  { path: '/leakage-reporting', title: 'Leakage Reporting', icon: ShieldAlert, translationKey: 'nav_leakage_reporting' },
+  { path: '/leakage-reporting', title: 'My Tasks', icon: Wrench, translationKey: 'nav_my_tasks' },
   { path: '/leakage-approvals', title: 'Work Verification', icon: CheckSquare, translationKey: 'nav_work_verification' },
   { path: '/analysis', title: 'Weekly Analysis', icon: BarChart3, translationKey: 'nav_analysis' },
   { path: '/reports', title: 'Reports & Documents', icon: FileText, translationKey: 'nav_reports'},
@@ -118,6 +118,7 @@ export const allNavItems: NavItem[] = [
   { path: '/assistant', title: 'Assistant', icon: Bot, translationKey: 'nav_public_assistant' },
   { path: '/support', title: 'Support & Help', icon: LifeBuoy, translationKey: 'nav_support' },
   { path: '/education', title: 'Education', icon: BookOpen, translationKey: 'nav_education' },
+  { path: '/maintenance', title: 'Daily Logbook & Tasks', icon: ClipboardList, translationKey: 'nav_daily_logbook' },
 ];
 
 // Updated to filter out the now-removed atlas page for relevant roles
@@ -168,6 +169,11 @@ export const getNavItemsForRole = (role: UserRole): NavItem[] => {
   if(role === 'engineer') {
     const order = ['/dashboard', '/atlas', '/alerts', '/analysis', '/leakage-approvals', '/reports', '/maintenance', '/photo-locator'];
     navItems.sort((a,b) => order.indexOf(a.path) - order.indexOf(b.path));
+  }
+  
+  if (role === 'vwsc') {
+      const order = ['/dashboard', '/operator-profile', '/pump-status', '/water-level', '/leakage-reporting', '/water-quality-inspection', '/maintenance', '/atlas', '/photo-locator', '/assessment-analysis'];
+      navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
   }
 
   return navItems;

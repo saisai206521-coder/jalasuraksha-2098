@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -20,7 +19,7 @@ import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Separator } from '../ui/separator';
 
-export interface LeakageReport {
+export interface Task {
   id: string;
   operatorId: string;
   operatorName: string;
@@ -72,17 +71,17 @@ function Timer({ startTime }: { startTime: string }) {
 }
 
 
-const LeakCard = ({ report, onUpdateReport }: { report: LeakageReport; onUpdateReport: (report: LeakageReport) => void; }) => {
+const TaskCard = ({ task, onUpdateTask }: { task: Task; onUpdateTask: (task: Task) => void; }) => {
     const [rejectionReason, setRejectionReason] = React.useState('');
-    const config = statusConfig[report.status];
-    const isDelayed = report.status === 'Pending Approval' && (new Date().getTime() - new Date(report.reportedAt).getTime()) > 30 * 60 * 1000;
+    const config = statusConfig[task.status];
+    const isDelayed = task.status === 'Pending Approval' && (new Date().getTime() - new Date(task.reportedAt).getTime()) > 30 * 60 * 1000;
     
     // Operator Actions
     const handleStartTask = () => {
-        onUpdateReport({ ...report, status: 'In Progress', repairStartedAt: new Date().toISOString() });
+        onUpdateTask({ ...task, status: 'In Progress', repairStartedAt: new Date().toISOString() });
     }
     const handleEndTask = () => {
-        onUpdateReport({ ...report, status: 'Resolved', repairEndedAt: new Date().toISOString() });
+        onUpdateTask({ ...task, status: 'Resolved', repairEndedAt: new Date().toISOString() });
     }
 
     return (
@@ -90,8 +89,8 @@ const LeakCard = ({ report, onUpdateReport }: { report: LeakageReport; onUpdateR
             <CardHeader className="p-4 bg-muted/50">
                 <div className="flex justify-between items-start">
                     <div>
-                        <CardTitle className="text-base">{report.manualLocationDescription}</CardTitle>
-                        <CardDescription>Reported {formatDistanceToNow(new Date(report.reportedAt), { addSuffix: true })}</CardDescription>
+                        <CardTitle className="text-base">{task.manualLocationDescription}</CardTitle>
+                        <CardDescription>Reported {formatDistanceToNow(new Date(task.reportedAt), { addSuffix: true })}</CardDescription>
                     </div>
                     <Badge variant={config.variant} className="flex items-center gap-1.5 whitespace-nowrap">
                         <config.icon className="h-3.5 w-3.5" />
@@ -101,14 +100,14 @@ const LeakCard = ({ report, onUpdateReport }: { report: LeakageReport; onUpdateR
             </CardHeader>
             <CardContent className="p-4 space-y-3 flex-1">
                 <div className="text-sm space-y-1">
-                    <p><span className="font-semibold">Type:</span> {report.leakType}</p>
-                    <p><span className="font-semibold">Description:</span> {report.description}</p>
-                    {report.status === 'Rejected' && <p className="text-destructive"><span className="font-semibold">Reason:</span> {report.rejectionReason}</p>}
+                    <p><span className="font-semibold">Type:</span> {task.leakType}</p>
+                    <p><span className="font-semibold">Description:</span> {task.description}</p>
+                    {task.status === 'Rejected' && <p className="text-destructive"><span className="font-semibold">Reason:</span> {task.rejectionReason}</p>}
                 </div>
-                 {report.status === 'In Progress' && report.repairStartedAt && (
+                 {task.status === 'In Progress' && task.repairStartedAt && (
                     <div className="bg-primary/10 p-2 rounded-md text-center">
                         <p className="text-xs font-semibold text-primary">REPAIR IN PROGRESS</p>
-                        <Timer startTime={report.repairStartedAt} />
+                        <Timer startTime={task.repairStartedAt} />
                     </div>
                 )}
             </CardContent>
@@ -116,17 +115,17 @@ const LeakCard = ({ report, onUpdateReport }: { report: LeakageReport; onUpdateR
                 <Separator />
                 <div className="p-4 bg-blue-500/10 flex flex-col sm:flex-row gap-2 justify-between items-center">
                     <p className="text-xs font-semibold text-blue-700 flex items-center gap-1"><Wrench className="h-3 w-3"/> OPERATOR ACTIONS</p>
-                    {report.status === 'Approved' && (
+                    {task.status === 'Approved' && (
                         <Button size="sm" onClick={handleStartTask}>Start Task</Button>
                     )}
-                    {report.status === 'Rework' && (
+                    {task.status === 'Rework' && (
                         <Button size="sm" onClick={handleStartTask}>Restart Task</Button>
                     )}
-                     {report.status === 'In Progress' && (
+                     {task.status === 'In Progress' && (
                         <Button size="sm" variant="destructive" onClick={handleEndTask}>End Task</Button>
                     )}
                     {
-                        !['Approved', 'Rework', 'In Progress'].includes(report.status) && (
+                        !['Approved', 'Rework', 'In Progress'].includes(task.status) && (
                             <p className="text-xs text-muted-foreground">No actions available.</p>
                         )
                     }
@@ -136,20 +135,20 @@ const LeakCard = ({ report, onUpdateReport }: { report: LeakageReport; onUpdateR
     );
 }
 
-export function LeakageReportList({ reports, onUpdateReport }: { reports: LeakageReport[]; onUpdateReport: (report: LeakageReport) => void; }) {
-    if (reports.length === 0) {
+export function TaskList({ tasks, onUpdateTask }: { tasks: Task[]; onUpdateTask: (task: Task) => void; }) {
+    if (tasks.length === 0) {
         return (
             <div className="h-48 flex flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center">
                 <MessageSquare className="h-12 w-12 text-muted-foreground" />
-                <p className="mt-4 text-sm font-medium text-muted-foreground">No leakage reports found.</p>
-                <p className="text-xs text-muted-foreground">Click "Report New Leakage" to get started.</p>
+                <p className="mt-4 text-sm font-medium text-muted-foreground">No tasks or issues reported.</p>
+                <p className="text-xs text-muted-foreground">Click "Report New Issue" to get started.</p>
             </div>
         );
     }
     
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {reports.map((report) => <LeakCard key={report.id} report={report} onUpdateReport={onUpdateReport} />)}
+            {tasks.map((task) => <TaskCard key={task.id} task={task} onUpdateTask={onUpdateTask} />)}
         </div>
     )
 }

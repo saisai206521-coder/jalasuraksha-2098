@@ -8,18 +8,18 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import { LeakageApprovalList, LeakageReport } from '@/components/dashboard/leakage-approval-list';
+import { VerificationList, Task } from '@/components/dashboard/verification-list';
 import { leakageReports as initialReports } from '@/lib/placeholder-data';
 import { useFirebase } from '@/firebase';
 
 
-export default function LeakageApprovalsPage() {
-    const [reports, setReports] = useState<LeakageReport[]>(initialReports);
+export default function VerificationPage() {
+    const [tasks, setTasks] = useState<Task[]>(initialReports);
 
     // This page now only needs to display the list. The detail page will handle updates.
     
-    // For the engineer, we only show reports that need verification or have been sent for rework.
-    const reportsForVerification = reports.filter(r => r.status === 'Resolved' || r.status === 'Rework');
+    // For the engineer/GP Head, we show tasks that need verification or have been sent for rework.
+    const tasksForVerification = tasks.filter(r => r.status === 'Resolved' || r.status === 'Rework');
 
     return (
         <div className="space-y-6">
@@ -31,7 +31,7 @@ export default function LeakageApprovalsPage() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    <LeakageApprovalList reports={reportsForVerification} />
+                    <VerificationList tasks={tasksForVerification} />
                 </CardContent>
             </Card>
         </div>

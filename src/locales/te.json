@@ -1,3 +1,4 @@
+
 {
     "welcome_title": "జల సురక్షకు స్వాగతం",
     "app_subtitle": "గ్రామీణ నీటి సరఫరా",
@@ -39,7 +40,7 @@
     "nav_all_village_water_levels": "అన్ని గ్రామ నీటి మట్టాలు",
     "nav_water_quality_inspection": "నీటి నాణ్యత తనిఖీ",
     "nav_assessment_analysis": "అంచనా విశ్లేషణ",
-    "nav_leakage_reporting": "లీకేజ్ రిపోర్టింగ్",
+    "nav_my_tasks": "నా పనులు",
     "nav_work_verification": "పని ధృవీకరణ",
     "nav_analysis": "వారపు విశ్లేషణ",
     "nav_atlas": "అట్లాస్ (GIS)",
@@ -52,5 +53,6 @@
     "nav_public_water_quality": "నీటి నాణ్యత",
     "nav_public_assistant": "సహాయకుడు",
     "nav_support": "మద్దతు",
-    "nav_education": "విద్య"
+    "nav_education": "విద్య",
+    "nav_daily_logbook": "రోజువారీ లాగ్‌బుక్ & పనులు"
 }

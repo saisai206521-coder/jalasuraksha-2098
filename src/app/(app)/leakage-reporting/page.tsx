@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -11,33 +10,33 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
-import { LeakageReportList, LeakageReport } from '@/components/dashboard/leakage-report-list';
+import { TaskList, Task } from '@/components/dashboard/task-list';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { LeakageReportForm } from '@/components/dashboard/leakage-report-form';
 import { leakageReports as initialReports } from '@/lib/placeholder-data';
 import { useFirebase } from '@/firebase';
 
 
-export default function LeakageReportingPage() {
-    const [reports, setReports] = useState<LeakageReport[]>(initialReports);
+export default function OperatorTasksPage() {
+    const [tasks, setTasks] = useState<Task[]>(initialReports);
     const [isFormOpen, setIsFormOpen] = useState(false);
     const { user } = useFirebase();
 
-    const handleAddReport = (newReportData: Omit<LeakageReport, 'id' | 'reportedAt' | 'operatorId' | 'operatorName' | 'status'>) => {
-        const newReport: LeakageReport = {
-            id: `LEAK-${Date.now()}`,
-            ...newReportData,
+    const handleAddTask = (newTaskData: Omit<Task, 'id' | 'reportedAt' | 'operatorId' | 'operatorName' | 'status'>) => {
+        const newTask: Task = {
+            id: `TASK-${Date.now()}`,
+            ...newTaskData,
             operatorId: user?.uid || 'OP-01',
             operatorName: user?.displayName || 'Ram Singh',
             status: 'Pending Approval',
             reportedAt: new Date().toISOString(),
         };
-        setReports(prev => [newReport, ...prev]);
+        setTasks(prev => [newTask, ...prev]);
         setIsFormOpen(false);
     };
 
-    const handleUpdateReport = (updatedReport: LeakageReport) => {
-        setReports(prev => prev.map(r => r.id === updatedReport.id ? updatedReport : r));
+    const handleUpdateTask = (updatedTask: Task) => {
+        setTasks(prev => prev.map(r => r.id === updatedTask.id ? updatedTask : r));
     }
 
     return (
@@ -45,13 +44,13 @@ export default function LeakageReportingPage() {
              <Card>
                 <CardHeader className="flex-row items-center justify-between">
                     <div>
-                        <CardTitle>Leakage Reports</CardTitle>
-                        <CardDescription>Report and track pipeline leakages and damages.</CardDescription>
+                        <CardTitle>My Assigned Tasks</CardTitle>
+                        <CardDescription>View and manage all tasks assigned to you.</CardDescription>
                     </div>
                     <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
                         <DialogTrigger asChild>
                             <Button>
-                                <PlusCircle className="mr-2 h-4 w-4" /> Report New Leakage
+                                <PlusCircle className="mr-2 h-4 w-4" /> Report New Issue
                             </Button>
                         </DialogTrigger>
                         <DialogContent>
@@ -61,12 +60,12 @@ export default function LeakageReportingPage() {
                                     Fill in the details below. Location will be captured automatically.
                                 </DialogDescription>
                             </DialogHeader>
-                            <LeakageReportForm onSubmit={handleAddReport} />
+                            <LeakageReportForm onSubmit={handleAddTask} />
                         </DialogContent>
                     </Dialog>
                 </CardHeader>
                 <CardContent>
-                    <LeakageReportList reports={reports} onUpdateReport={handleUpdateReport} />
+                    <TaskList tasks={tasks} onUpdateTask={handleUpdateTask} />
                 </CardContent>
             </Card>
         </div>

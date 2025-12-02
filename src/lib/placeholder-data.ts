@@ -1,4 +1,4 @@
-import type { LeakageReport } from "@/components/dashboard/leakage-report-list";
+import type { Task } from "@/components/dashboard/task-list";
 import {
   AlertTriangle,
   Droplet,
@@ -99,17 +99,7 @@ export const maintenanceTaskData: MaintenanceTask[] = [
     { id: 'MNT-105', title: 'Low pressure at public tap', area: 'Chettipalayam Center', village: 'Chettipalayam', status: 'Todo', assignedTo: 'Unassigned', reportedOn: '2024-07-30', priority: 'Medium' },
 ];
 
-export const weeklySupplyData = [
-    { day: 'Mon', hours: 7.5 },
-    { day: 'Tue', hours: 8 },
-    { day: 'Wed', hours: 7 },
-    { day: 'Thu', hours: 8.2 },
-    { day: 'Fri', hours: 7.8 },
-    { day: 'Sat', hours: 8.5 },
-    { day: 'Sun', hours: 8.5 },
-];
-
-export const leakageReports: LeakageReport[] = [
+export const leakageReports: Task[] = [
   {
     id: 'LEAK-001',
     operatorId: 'OP-01',

@@ -1,3 +1,4 @@
+
 {
     "welcome_title": "जल सुरक्षा में आपका स्वागत है",
     "app_subtitle": "ग्रामीण जल आपूर्ति",
@@ -39,7 +40,7 @@
     "nav_all_village_water_levels": "सभी गांव जल स्तर",
     "nav_water_quality_inspection": "जल गुणवत्ता निरीक्षण",
     "nav_assessment_analysis": "आकलन विश्लेषण",
-    "nav_leakage_reporting": "रिसाव रिपोर्टिंग",
+    "nav_my_tasks": "मेरे कार्य",
     "nav_work_verification": "कार्य सत्यापन",
     "nav_analysis": "साप्ताहिक विश्लेषण",
     "nav_atlas": "एटलस (GIS)",
@@ -52,5 +53,6 @@
     "nav_public_water_quality": "जल गुणवत्ता",
     "nav_public_assistant": "सहायक",
     "nav_support": "सहायता",
-    "nav_education": "शिक्षा"
+    "nav_education": "शिक्षा",
+    "nav_daily_logbook": "दैनिक लॉग बुक और कार्य"
 }

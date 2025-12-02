@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,7 +11,7 @@ import React, { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, LocateFixed, Camera } from 'lucide-react';
 import { Textarea } from '../ui/textarea';
-import type { LeakageReport } from './leakage-report-list';
+import type { Task } from './task-list';
 
 const formSchema = z.object({
   manualLocationDescription: z.string().min(5, 'Please provide a more detailed location.'),
@@ -26,7 +25,7 @@ const formSchema = z.object({
 });
 
 type LeakageReportFormProps = {
-    onSubmit: (data: Omit<LeakageReport, 'id' | 'reportedAt' | 'operatorId' | 'operatorName' | 'status'>) => void;
+    onSubmit: (data: Omit<Task, 'id' | 'reportedAt' | 'operatorId' | 'operatorName' | 'status'>) => void;
 }
 
 export function LeakageReportForm({ onSubmit }: LeakageReportFormProps) {

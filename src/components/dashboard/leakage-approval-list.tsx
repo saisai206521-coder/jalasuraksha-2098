@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -15,7 +14,7 @@ import { Clock, CheckCircle, XCircle, Wrench, Repeat, MessageSquare } from 'luci
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
-export interface LeakageReport {
+export interface Task {
   id: string;
   operatorId: string;
   operatorName: string;
@@ -49,17 +48,17 @@ const statusConfig = {
 } as const;
 
 
-function ApprovalCard({ report }: { report: LeakageReport; }) {
-    const config = statusConfig[report.status];
+function VerificationCard({ task }: { task: Task; }) {
+    const config = statusConfig[task.status];
     
     return (
-        <Link href={`/leakage-approvals/${report.id}`}>
+        <Link href={`/leakage-approvals/${task.id}`}>
             <Card className="cursor-pointer hover:border-primary transition-all">
                 <CardHeader className="p-4">
                     <div className="flex justify-between items-start">
                         <div>
-                            <CardTitle className="text-base">{report.manualLocationDescription}</CardTitle>
-                            <CardDescription>By {report.operatorName}</CardDescription>
+                            <CardTitle className="text-base">{task.manualLocationDescription}</CardTitle>
+                            <CardDescription>By {task.operatorName}</CardDescription>
                         </div>
                         <Badge variant={config.variant} className="flex items-center gap-1.5 whitespace-nowrap">
                             <config.icon className="h-3.5 w-3.5" />
@@ -68,15 +67,15 @@ function ApprovalCard({ report }: { report: LeakageReport; }) {
                     </div>
                 </CardHeader>
                 <CardContent className="p-4 pt-0 text-sm text-muted-foreground">
-                    <p>Reported {formatDistanceToNow(new Date(report.reportedAt), { addSuffix: true })}</p>
+                    <p>Reported {formatDistanceToNow(new Date(task.reportedAt), { addSuffix: true })}</p>
                 </CardContent>
             </Card>
         </Link>
     );
 }
 
-export function LeakageApprovalList({ reports }: { reports: LeakageReport[]; }) {
-    if (reports.length === 0) {
+export function VerificationList({ tasks }: { tasks: Task[]; }) {
+    if (tasks.length === 0) {
         return (
             <div className="h-48 flex flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center">
                 <MessageSquare className="h-12 w-12 text-muted-foreground" />
@@ -88,7 +87,7 @@ export function LeakageApprovalList({ reports }: { reports: LeakageReport[]; }) 
     
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {reports.map((report) => <ApprovalCard key={report.id} report={report} />)}
+            {tasks.map((task) => <VerificationCard key={task.id} task={task} />)}
         </div>
     )
 }

@@ -1,3 +1,4 @@
+
 {
     "welcome_title": "ಜಲ ಸುರಕ್ಷಾಗೆ ಸ್ವಾಗತ",
     "app_subtitle": "ಗ್ರಾಮೀಣ ನೀರು ಸರಬರಾಜು",
@@ -39,7 +40,7 @@
     "nav_all_village_water_levels": "ಎಲ್ಲಾ ಗ್ರಾಮ ನೀರಿನ ಮಟ್ಟಗಳು",
     "nav_water_quality_inspection": "ನೀರಿನ ಗುಣಮಟ್ಟ ತಪಾಸಣೆ",
     "nav_assessment_analysis": "ಮೌಲ್ಯಮಾಪನ ವಿಶ್ಲೇಷಣೆ",
-    "nav_leakage_reporting": "ಸೋರಿಕೆ ವರದಿ",
+    "nav_my_tasks": "ನನ್ನ ಕಾರ್ಯಗಳು",
     "nav_work_verification": "ಕೆಲಸ ಪರಿಶೀಲನೆ",
     "nav_analysis": "ವಾರಾந்திர ವಿಶ್ಲೇಷಣೆ",
     "nav_atlas": "ಅтлас (GIS)",
@@ -52,5 +53,6 @@
     "nav_public_water_quality": "ನೀರಿನ ಗುಣಮಟ್ಟ",
     "nav_public_assistant": "ಸಹಾಯಕ",
     "nav_support": "ಬೆಂಬಲ",
-    "nav_education": "ಶಿಕ್ಷಣ"
+    "nav_education": "ಶಿಕ್ಷಣ",
+    "nav_daily_logbook": "ದೈನಂದಿನ ಲಾಗ್‌ಬುಕ್ ಮತ್ತು ಕಾರ್ಯಗಳು"
 }
