@@ -29,10 +29,15 @@ export default function NewIssuePage() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        <Alert>
+            <Info className="h-4 w-4"/>
+            <AlertTitle>Reporting an Illegal Connection?</AlertTitle>
+            <AlertDescription>
+                You can choose to submit your report anonymously. Your identity will be protected. All evidence is crucial for taking action.
+            </AlertDescription>
+        </Alert>
         <NewIssueForm onSubmit={handleSubmit} />
       </CardContent>
     </Card>
   );
 }
-
-    

@@ -291,7 +291,7 @@
         "properties": {
             "userId": { "type": "string" },
             "title": { "type": "string" },
-            "category": { "type": "string", "enum": ["Leakage", "Pipe Burst", "Water Quality", "Pump Noise", "No Water Supply", "Streetlight Out", "Garbage Overflow", "Blocked Drain", "Road Damage", "Other"] },
+            "category": { "type": "string", "enum": ["Illegal Connection", "Leakage", "Pipe Burst", "Water Quality", "Pump Noise", "No Water Supply", "Streetlight Out", "Garbage Overflow", "Blocked Drain", "Road Damage", "Other"] },
             "description": { "type": "string" },
             "urgency": { "type": "string", "enum": ["Low", "Medium", "High"] },
             "status": { "type": "string", "enum": ["Pending Review", "Approved", "Rejected", "Assigned", "In-Progress", "Resolved"] },
