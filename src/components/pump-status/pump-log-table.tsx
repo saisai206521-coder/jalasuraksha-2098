@@ -37,8 +37,8 @@ export function PumpLogTable({ logs }: PumpLogTableProps) {
                 )}
                 {logs.map(log => (
                     <TableRow key={log.id}>
-                        <TableCell>{format(new Date(log.onTime), 'MMM d, yyyy')}</TableCell>
-                        <TableCell>{format(new Date(log.onTime), 'p')}</TableCell>
+                        <TableCell>{log.onTime ? format(new Date(log.onTime), 'MMM d, yyyy') : 'N/A'}</TableCell>
+                        <TableCell>{log.onTime ? format(new Date(log.onTime), 'p') : 'N/A'}</TableCell>
                         <TableCell>{log.offTime ? format(new Date(log.offTime), 'p') : 'N/A'}</TableCell>
                         <TableCell>{log.onTime && log.offTime ? formatDuration(log.onTime, log.offTime) : 'N/A'}</TableCell>
                         <TableCell>{log.waterProducedLiters?.toFixed(0) ?? 'N/A'}</TableCell>
@@ -49,4 +49,3 @@ export function PumpLogTable({ logs }: PumpLogTableProps) {
         </Table>
     );
 }
-
