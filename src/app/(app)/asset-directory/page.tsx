@@ -1,6 +1,7 @@
+
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlusCircle, Search } from 'lucide-react';
@@ -13,18 +14,28 @@ export default function AssetDirectoryPage() {
     const [assets, setAssets] = React.useState<Asset[]>(assetData);
     const [searchTerm, setSearchTerm] = React.useState('');
 
+    useEffect(() => {
+        // This effect checks for a newly created asset in localStorage and adds it to the state.
+        // This is a temporary solution to pass data between the 'new' page and this list page.
+        // In a real app with a proper backend/state management, this would not be needed.
+        try {
+            const newAssetJSON = localStorage.getItem('newly_created_asset');
+            if (newAssetJSON) {
+                const newAsset = JSON.parse(newAssetJSON);
+                setAssets(prevAssets => [newAsset, ...prevAssets]);
+                localStorage.removeItem('newly_created_asset');
+            }
+        } catch (error) {
+            console.error("Could not process new asset from localStorage", error);
+        }
+    }, []);
+
     const handleDeactivate = (assetId: string) => {
         setAssets(prevAssets => 
             prevAssets.map(asset => 
                 asset.asset_id === assetId ? { ...asset, is_active: false, operational_status: 'Not Working' } : asset
             )
         );
-    };
-    
-    // This is a placeholder for when we have a real form submission that adds to a central state/DB
-    // In a real app, this would be handled via a state management library or by re-fetching data.
-    const handleAddAsset = (newAsset: Asset) => {
-        setAssets(prevAssets => [newAsset, ...prevAssets]);
     };
 
     const filteredAssets = assets.filter(op => 
