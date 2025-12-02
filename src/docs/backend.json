@@ -13,22 +13,6 @@
       },
       "required": ["uid", "email", "role", "createdAt"]
     },
-    "Operator": {
-      "title": "Operator",
-      "description": "An operator or VWSC member responsible for on-ground tasks.",
-      "type": "object",
-      "properties": {
-        "name": { "type": "string" },
-        "contactNumber": { "type": "string" },
-        "email": { "type": "string", "format": "email" },
-        "role": { "type": "string", "enum": ["Pump Operator", "Field Technician", "VWSC Member"] },
-        "assignedVillage": { "type": "string" },
-        "status": { "type": "string", "enum": ["Active", "Inactive"] },
-        "completedTasks": { "type": "number" },
-        "pendingTasks": { "type": "number" }
-      },
-      "required": ["name", "contactNumber", "role", "assignedVillage", "status"]
-    },
     "OperatorProfile": {
       "title": "Operator Profile",
       "type": "object",
@@ -189,10 +173,6 @@
           "type": "string",
           "enum": ["High", "Medium", "Low"]
         },
-        "status": {
-          "type": "string",
-          "enum": ["Open", "Assigned", "In Progress", "Resolved"]
-        },
         "location": {
           "type": "object",
           "properties": {
@@ -210,7 +190,7 @@
           "description": "A flexible object to store additional details specific to the alert type."
         }
       },
-      "required": ["title", "type", "priority", "location", "timestamp", "status"]
+      "required": ["title", "type", "priority", "location", "timestamp"]
     },
      "LeakageReport": {
       "title": "Leakage Report",
@@ -239,50 +219,9 @@
         "rejectedAt": { "type": "string", "format": "date-time" },
         "rejectionReason": { "type": "string" },
         "repairStartedAt": { "type": "string", "format": "date-time" },
-        "repairEndedAt": { "type": "string", "format": "date-time" },
-        "verifiedAt": { "type": "string", "format": "date-time" },
-        "engineerComments": { "type": "string" }
+        "repairEndedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["operatorId", "location", "leakType", "description", "status", "reportedAt"]
-    },
-    "SupplySchedule": {
-        "title": "Supply Schedule",
-        "description": "A single water supply window for a specific zone.",
-        "type": "object",
-        "properties": {
-            "zoneId": { "type": "string" },
-            "zoneName": { "type": "string" },
-            "pumpId": { "type": "string" },
-            "tankId": { "type": "string" },
-            "startTime": { "type": "string", "format": "date-time" },
-            "endTime": { "type": "string", "format": "date-time" },
-            "notifyPublic": { "type": "boolean" },
-            "status": { "type": "string", "enum": ["Scheduled", "Ongoing", "Completed", "Missed", "Delayed"] },
-            "createdBy": { "type": "string" },
-            "modifiedBy": { "type": "string" },
-            "createdAt": { "type": "string", "format": "date-time" },
-            "modifiedAt": { "type": "string", "format": "date-time" },
-            "versionNumber": { "type": "number" },
-            "expectedFlowChange": { "type": "number" }
-        },
-        "required": ["zoneId", "zoneName", "startTime", "endTime", "status"]
-    },
-    "CommunityUpdate": {
-        "title": "Community Update",
-        "description": "An announcement or update for public users.",
-        "type": "object",
-        "properties": {
-          "title": { "type": "string" },
-          "description": { "type": "string" },
-          "type": { "type": "string", "enum": ["Emergency", "Supply Timings", "Maintenance", "Completed Works", "General"] },
-          "status": { "type": "string", "enum": ["Scheduled", "In Progress", "Completed", "Cancelled"] },
-          "isHighPriority": { "type": "boolean" },
-          "postedAt": { "type": "string", "format": "date-time" },
-          "imageUrl": { "type": "string", "format": "uri" },
-          "authority": { "type": "string" },
-          "timeline": { "type": "string" }
-        },
-        "required": ["title", "description", "type", "status", "isHighPriority", "postedAt", "authority"]
     },
     "PublicIssue": {
         "title": "Public Issue",
@@ -347,7 +286,7 @@
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "Collection of user profiles, including operators."
+      "description": "Collection of user profiles."
     },
     "/operatorProfiles/{operatorId}": {
       "schema": { "$ref": "#/entities/OperatorProfile" },
@@ -364,10 +303,6 @@
      "/leakageReports/{reportId}": {
       "schema": { "$ref": "#/entities/LeakageReport" },
       "description": "Collection of all leakage reports from all panchayats."
-    },
-    "/communityUpdates/{updateId}": {
-        "schema": { "$ref": "#/entities/CommunityUpdate" },
-        "description": "Collection of community updates and announcements."
     },
     "/publicIssues/{issueId}": {
       "schema": { "$ref": "#/entities/PublicIssue" },
@@ -404,10 +339,6 @@
     "/states/{stateId}/districts/{districtId}/mandals/{mandalId}/panchayats/{panchayatId}/markers/{markerId}": {
       "schema": { "$ref": "#/entities/Marker" },
       "description": "Sub-collection for map markers within a panchayat."
-    },
-    "/states/{stateId}/districts/{districtId}/mandals/{mandalId}/panchayats/{panchayatId}/supplySchedules/{scheduleId}": {
-      "schema": { "$ref": "#/entities/SupplySchedule" },
-      "description": "Sub-collection for water supply schedules within a panchayat."
     }
   }
 }
