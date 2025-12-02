@@ -10,6 +10,7 @@ import type { Asset } from '@/lib/asset-data';
 import { Separator } from '../ui/separator';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../ui/alert-dialog';
 import { format } from 'date-fns';
+import { useToast } from '@/hooks/use-toast';
 
 const assetIcons = {
     'Pump': Power,
@@ -19,8 +20,17 @@ const assetIcons = {
     'Pipeline': Info,
 } as const;
 
-export function AssetCard({ asset }: { asset: Asset }) {
+export function AssetCard({ asset, onDeactivate }: { asset: Asset, onDeactivate: (assetId: string) => void }) {
     const Icon = assetIcons[asset.asset_type as keyof typeof assetIcons] || Info;
+    const { toast } = useToast();
+
+    const handleDeactivateClick = () => {
+        onDeactivate(asset.asset_id);
+        toast({
+            title: 'Asset Deactivated',
+            description: `${asset.asset_name} has been marked as inactive.`,
+        });
+    };
 
     const getStatusVariant = (status: string): 'secondary' | 'destructive' | 'default' => {
         if (status === 'Working') return 'secondary';
@@ -83,7 +93,7 @@ export function AssetCard({ asset }: { asset: Asset }) {
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                             <AlertDialogCancel>Cancel</AlertDialogCancel>
-                            <AlertDialogAction>Deactivate</AlertDialogAction>
+                            <AlertDialogAction onClick={handleDeactivateClick}>Deactivate</AlertDialogAction>
                             </AlertDialogFooter>
                         </AlertDialogContent>
                     </AlertDialog>

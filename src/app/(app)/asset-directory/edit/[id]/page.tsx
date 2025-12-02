@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { assetData } from '@/lib/asset-data';
+import { assetData, Asset } from '@/lib/asset-data';
 import { Loader2 } from 'lucide-react';
 
 const formSchema = z.object({
@@ -23,7 +23,7 @@ const formSchema = z.object({
   }),
   operational_status: z.enum(['Working', 'Not Working', 'Intermittent']),
   condition: z.enum(['Good', 'Average', 'Poor']),
-  installation_date: z.string().min(1, 'Installation date is required'),
+  installation_date: z.string().refine((val) => !isNaN(Date.parse(val)), { message: "Installation date is required" }),
 });
 
 export default function AssetEditPage() {
@@ -50,7 +50,17 @@ export default function AssetEditPage() {
     });
 
     function onSubmit(values: z.infer<typeof formSchema>) {
-        // Simulate a form submission
+        if (isNew) {
+            const newAsset: Asset = {
+                asset_id: `ASSET-NEW-${Date.now()}`,
+                ...values,
+                is_active: true,
+            };
+            // In a real app, this would call a global state update function passed via props/context
+            // For now, we just log it and redirect. The parent page handles the state.
+            console.log("New Asset Created:", newAsset);
+        }
+
         toast({
             title: isNew ? 'Asset Created' : 'Asset Updated',
             description: `${values.asset_name} has been successfully saved.`,

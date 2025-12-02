@@ -13,6 +13,20 @@ export default function AssetDirectoryPage() {
     const [assets, setAssets] = React.useState<Asset[]>(assetData);
     const [searchTerm, setSearchTerm] = React.useState('');
 
+    const handleDeactivate = (assetId: string) => {
+        setAssets(prevAssets => 
+            prevAssets.map(asset => 
+                asset.asset_id === assetId ? { ...asset, is_active: false, operational_status: 'Not Working' } : asset
+            )
+        );
+    };
+    
+    // This is a placeholder for when we have a real form submission that adds to a central state/DB
+    // In a real app, this would be handled via a state management library or by re-fetching data.
+    const handleAddAsset = (newAsset: Asset) => {
+        setAssets(prevAssets => [newAsset, ...prevAssets]);
+    };
+
     const filteredAssets = assets.filter(op => 
         op.asset_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         op.location.village.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -48,7 +62,7 @@ export default function AssetDirectoryPage() {
 
             <div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-6">
                 {filteredAssets.map(asset => (
-                    <AssetCard key={asset.asset_id} asset={asset} />
+                    <AssetCard key={asset.asset_id} asset={asset} onDeactivate={handleDeactivate} />
                 ))}
             </div>
 
