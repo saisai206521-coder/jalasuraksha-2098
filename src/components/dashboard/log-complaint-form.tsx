@@ -47,7 +47,7 @@ export function LogComplaintForm({ onSubmit }: LogComplaintFormProps) {
         onSubmit(values);
         toast({
             title: 'Success',
-            description: 'New task logged successfully.',
+            description: 'New log entry created successfully.',
         });
     });
   }
@@ -55,7 +55,7 @@ export function LogComplaintForm({ onSubmit }: LogComplaintFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4">
-        <FormField control={form.control} name="title" render={({ field }) => ( <FormItem><FormLabel>Title / Complaint</FormLabel><FormControl><Input placeholder="e.g., Leakage near school" {...field} /></FormControl><FormMessage /></FormItem> )} />
+        <FormField control={form.control} name="title" render={({ field }) => ( <FormItem><FormLabel>Title / Observation</FormLabel><FormControl><Input placeholder="e.g., Leakage near school" {...field} /></FormControl><FormMessage /></FormItem> )} />
         <FormField
             control={form.control}
             name="village"
@@ -105,7 +105,7 @@ export function LogComplaintForm({ onSubmit }: LogComplaintFormProps) {
         />
        
         <Button type="submit" className="w-full" disabled={isPending}>
-          {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Logging...</> : 'Log Task'}
+          {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Logging...</> : 'Log Entry'}
         </Button>
       </form>
     </Form>

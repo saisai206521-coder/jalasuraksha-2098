@@ -89,19 +89,19 @@ export default function MaintenancePage() {
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
-                <h1 className="text-2xl font-bold font-headline">Citizen Complaints</h1>
+                <h1 className="text-2xl font-bold font-headline">Daily Logbook & Tasks</h1>
                 {userRole && userRole !== 'gp_head' && (
                     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                         <DialogTrigger asChild>
                             <Button>
-                                <PlusCircle className="mr-2 h-4 w-4" /> Log Complaint
+                                <PlusCircle className="mr-2 h-4 w-4" /> Log New Entry
                             </Button>
                         </DialogTrigger>
                         <DialogContent>
                             <DialogHeader>
-                                <DialogTitle>Log a New Complaint or Task</DialogTitle>
+                                <DialogTitle>Log a New Task or Observation</DialogTitle>
                                 <DialogDescription>
-                                    Fill out the form below to report an issue or create a new maintenance task.
+                                    Fill out the form to log a daily task, observation, or issue.
                                 </DialogDescription>
                             </DialogHeader>
                             <LogComplaintForm onSubmit={handleAddTask} />
