@@ -75,5 +75,4 @@ export function OperatorCard({ operator }: { operator: Operator }) {
         </Card>
     );
 }
-
     

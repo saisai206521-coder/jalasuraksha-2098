@@ -63,6 +63,7 @@ export const roles: Record<
     permissions: [
       '/dashboard',
       '/operator-management',
+      '/operator-management/edit/[id]',
       '/supply-management',
       '/all-village-pumps',
       '/all-village-water-levels',
