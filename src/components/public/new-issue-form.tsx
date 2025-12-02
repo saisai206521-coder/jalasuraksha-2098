@@ -10,37 +10,27 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import React, { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, LocateFixed, Camera, Shield } from 'lucide-react';
+import { Loader2, MapPin, Camera, User } from 'lucide-react';
 import { Textarea } from '../ui/textarea';
 import { Switch } from '../ui/switch';
-import { Checkbox } from '../ui/checkbox';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
 
 const issueCategories = [
-    "Illegal Connection",
-    "Leakage",
-    "Pipe Burst",
-    "Water Quality",
-    "Pump Noise",
-    "No Water Supply",
-    "Streetlight Out",
-    "Garbage Overflow",
-    "Blocked Drain",
-    "Road Damage",
-    "Other"
+    'Illegal Connection', 'Leakage', 'Pipe Burst', 'Water Quality', 'Pump Noise', 'No Water Supply',
+    'Streetlight Out', 'Garbage Overflow', 'Blocked Drain', 'Road Damage', 'Other'
 ] as const;
 
 const formSchema = z.object({
+  title: z.string().min(5, 'Please provide a short, clear title.'),
   category: z.enum(issueCategories),
-  manualLocation: z.string().min(5, 'Please provide a more detailed location description.'),
   description: z.string().min(10, 'Please describe the issue in more detail.'),
   urgency: z.enum(['Low', 'Medium', 'High']),
+  manualLocation: z.string().min(5, 'Please describe the location.'),
   isAnonymous: z.boolean(),
   location: z.object({
-    latitude: z.number(),
-    longitude: z.number(),
-  }),
-  mediaUrls: z.array(z.string()).optional(),
+    latitude: z.number().optional(),
+    longitude: z.number().optional(),
+  }).optional(),
 });
 
 type NewIssueFormProps = {
@@ -49,25 +39,19 @@ type NewIssueFormProps = {
 
 export function NewIssueForm({ onSubmit }: NewIssueFormProps) {
   const [isGettingLocation, setIsGettingLocation] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      title: '',
       category: 'Leakage',
-      manualLocation: '',
       description: '',
       urgency: 'Medium',
-      isAnonymous: true,
-      location: { latitude: 0, longitude: 0 },
-      mediaUrls: [],
+      manualLocation: '',
+      isAnonymous: false,
     },
   });
-
-  useEffect(() => {
-    handleGetLocation();
-  }, []);
 
   const handleGetLocation = () => {
     setIsGettingLocation(true);
@@ -93,133 +77,108 @@ export function NewIssueForm({ onSubmit }: NewIssueFormProps) {
     );
   };
 
-
   function handleFormSubmit(values: z.infer<typeof formSchema>) {
-    if (values.location.latitude === 0) {
-        toast({ variant: 'destructive', title: 'Location not captured.', description: 'Please capture your location before submitting.'});
-        return;
-    }
-    
-    setIsSubmitting(true);
-    // Simulate API submission
-    setTimeout(() => {
-        console.log("Submitting issue:", values);
-        setIsSubmitting(false);
-        onSubmit();
-    }, 1500);
+    // In a real app, you would send this data to your backend/Firestore
+    console.log(values);
+    onSubmit();
   }
-  
-  const selectedCategory = form.watch('category');
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-6">
         
-         <FormField
-            control={form.control}
-            name="isAnonymous"
-            render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 bg-primary/5">
-                    <div className="space-y-0.5">
-                        <FormLabel className="text-base flex items-center gap-2"><Shield />Submit Anonymously</FormLabel>
-                        <FormDescription>
-                            Your name and contact details will not be shared with the Panchayat.
-                        </FormDescription>
-                    </div>
-                    <FormControl>
-                        <Switch
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                        />
-                    </FormControl>
-                </FormItem>
-            )}
-        />
-        
-        <FormField control={form.control} name="category" render={({ field }) => (
+        <FormField control={form.control} name="title" render={({ field }) => ( 
             <FormItem>
-                <FormLabel>Issue Category</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl><SelectTrigger><SelectValue placeholder="Select the type of issue" /></SelectTrigger></FormControl>
-                    <SelectContent>
-                        {issueCategories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
-                    </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-        )} />
-        
-        {selectedCategory === 'Illegal Connection' && (
-             <Alert variant="destructive">
-                <AlertTitle>Illegal Connection Reporting</AlertTitle>
-                <AlertDescription>
-                    All reports for illegal connections are treated with strict confidentiality. Your identity is protected.
-                </AlertDescription>
-            </Alert>
-        )}
-
-        <FormField control={form.control} name="manualLocation" render={({ field }) => ( 
-            <FormItem>
-                <FormLabel>Location Description</FormLabel>
-                <FormControl><Input placeholder="e.g., Near the big banyan tree, house with blue door" {...field} /></FormControl>
-                <FormDescription>Describe the location clearly so the operator can find it.</FormDescription>
+                <FormLabel>Issue Title</FormLabel>
+                <FormControl><Input placeholder="e.g., Pipe leaking near school" {...field} /></FormControl>
                 <FormMessage />
             </FormItem> 
         )} />
 
-        <FormItem>
-            <FormLabel>GPS Location</FormLabel>
-            <div className="flex items-center gap-2">
-                 <Input 
-                    value={
-                        isGettingLocation 
-                        ? 'Capturing location...' 
-                        : form.getValues('location.latitude') !== 0 
-                            ? `${form.getValues('location.latitude').toFixed(5)}, ${form.getValues('location.longitude').toFixed(5)}` 
-                            : 'No location captured'
-                    } 
-                    readOnly 
-                    className="bg-muted"
-                />
-                <Button type="button" variant="outline" size="icon" onClick={handleGetLocation} disabled={isGettingLocation}>
-                    {isGettingLocation ? <Loader2 className="animate-spin" /> : <LocateFixed />}
-                </Button>
-            </div>
-        </FormItem>
-        
+        <FormField control={form.control} name="category" render={({ field }) => (
+            <FormItem>
+                <FormLabel>Category</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl><SelectTrigger><SelectValue placeholder="Select issue category" /></SelectTrigger></FormControl>
+                    <SelectContent>{issueCategories.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                </Select>
+                <FormMessage />
+            </FormItem>
+        )} />
+       
         <FormField control={form.control} name="description" render={({ field }) => ( 
             <FormItem>
                 <FormLabel>Detailed Description</FormLabel>
-                <FormControl><Textarea placeholder="Describe what you see, how long it has been happening, etc." {...field} rows={4} /></FormControl>
+                <FormControl><Textarea placeholder="Describe what you see, how long it has been an issue, etc." {...field} /></FormControl>
                 <FormMessage />
             </FormItem> 
         )} />
         
-        <FormItem>
-            <FormLabel>Upload Photo/Video Evidence</FormLabel>
-            <Button type="button" variant="outline" className="w-full">
-                <Camera className="mr-2 h-4 w-4"/> Upload Media
-            </Button>
-            <FormDescription>A photo is mandatory for illegal connection reports.</FormDescription>
-        </FormItem>
-        
-        <FormField control={form.control} name="urgency" render={({ field }) => (
+        <FormField control={form.control} name="manualLocation" render={({ field }) => ( 
             <FormItem>
-                <FormLabel>Urgency Level</FormLabel>
+                <FormLabel>Location Description</FormLabel>
+                <FormControl><Input placeholder="e.g., Opposite the ration shop, Ward 3" {...field} /></FormControl>
+                <FormMessage />
+            </FormItem> 
+        )} />
+
+        <FormItem>
+            <FormLabel>GPS Location (Optional)</FormLabel>
+            <Button type="button" variant="outline" className="w-full" onClick={handleGetLocation}>
+                {isGettingLocation ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <MapPin className="mr-2 h-4 w-4"/>}
+                Capture Current GPS Location
+            </Button>
+            <FormDescription>
+                {form.watch('location.latitude') ? `Captured: ${form.getValues('location.latitude')?.toFixed(5)}, ${form.getValues('location.longitude')?.toFixed(5)}` : 'Click to capture your precise location.'}
+            </FormDescription>
+        </FormItem>
+
+         <FormField control={form.control} name="urgency" render={({ field }) => (
+            <FormItem>
+                <FormLabel>Urgency</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl><SelectTrigger><SelectValue placeholder="How urgent is this issue?" /></SelectTrigger></FormControl>
+                    <FormControl><SelectTrigger><SelectValue placeholder="Select urgency level" /></SelectTrigger></FormControl>
                     <SelectContent>
-                        <SelectItem value="Low">Low (e.g., minor drip, streetlight out)</SelectItem>
-                        <SelectItem value="Medium">Medium (e.g., steady leak, garbage overflow)</SelectItem>
-                        <SelectItem value="High">High (e.g., pipe burst, no water, illegal motor)</SelectItem>
+                        <SelectItem value="Low">Low</SelectItem>
+                        <SelectItem value="Medium">Medium</SelectItem>
+                        <SelectItem value="High">High</SelectItem>
                     </SelectContent>
                 </Select>
                 <FormMessage />
             </FormItem>
         )} />
+        
+        <FormItem>
+            <FormLabel>Upload Photo (Optional)</FormLabel>
+            <Button type="button" variant="outline" className="w-full">
+                <Camera className="mr-2 h-4 w-4"/> Upload Media
+            </Button>
+            <FormDescription>A photo helps us understand the problem better.</FormDescription>
+        </FormItem>
 
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submitting...</> : 'Submit Issue'}
+        <FormField
+          control={form.control}
+          name="isAnonymous"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm bg-blue-50/50">
+              <div className="space-y-0.5">
+                <FormLabel className="flex items-center gap-2"><User className="h-4 w-4"/>Submit Anonymously</FormLabel>
+                <FormDescription>
+                  If you check this, your name will not be shared with the Panchayat.
+                </FormDescription>
+              </div>
+              <FormControl>
+                <Switch
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+
+        <Button type="submit" className="w-full">
+            Submit Issue
         </Button>
       </form>
     </Form>
