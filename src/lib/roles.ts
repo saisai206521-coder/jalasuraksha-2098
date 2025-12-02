@@ -80,7 +80,7 @@ export const roles: Record<
   },
   engineer: {
     name: 'Block/District Engineer',
-    permissions: ['/dashboard', '/atlas', '/map', '/alerts', '/analysis', '/photo-locator', '/profile', '/leakage-approvals', '/leakage-approvals/[id]', '/reports'],
+    permissions: ['/dashboard', '/atlas', '/map', '/alerts', '/analysis', '/photo-locator', '/profile', '/leakage-approvals', '/leakage-approvals/[id]', '/reports', '/maintenance'],
   },
   public_user: {
     name: 'Public User',
@@ -165,7 +165,7 @@ export const getNavItemsForRole = (role: UserRole): NavItem[] => {
   }
 
   if(role === 'engineer') {
-    const order = ['/dashboard', '/atlas', '/alerts', '/analysis', '/leakage-approvals', '/reports', '/photo-locator'];
+    const order = ['/dashboard', '/atlas', '/alerts', '/analysis', '/leakage-approvals', '/reports', '/maintenance', '/photo-locator'];
     navItems.sort((a,b) => order.indexOf(a.path) - order.indexOf(b.path));
   }
 
