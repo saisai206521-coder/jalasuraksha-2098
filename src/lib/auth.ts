@@ -75,16 +75,10 @@ export async function signUpWithEmail(email: string, password: string, role: Use
     });
 
     // Create session cookie after successful sign up
-    const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
-    const sessionCookie = await auth.createSessionCookie(await auth.createCustomToken(userRecord.uid), { expiresIn });
-    const cookieStore = await cookies();
-    cookieStore.set('session', sessionCookie, {
-      maxAge: expiresIn,
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      path: '/'
-    });
+    // Note: This token is created for the sign-up process but the user will
+    // be redirected and client-side auth state will take over.
+    const customToken = await auth.createCustomToken(userRecord.uid);
+    // The redirect will handle the next steps, no need to set cookie here for now.
 
   } catch (error: any) {
     console.error('Error in signUpWithEmail:', error);
