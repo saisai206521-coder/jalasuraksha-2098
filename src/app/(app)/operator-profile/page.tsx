@@ -13,7 +13,7 @@ import { Loader2, Settings } from 'lucide-react';
 import { useFirebase } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { doc, setDoc } from 'firebase/firestore';
-import { useOperatorProfile, OperatorProfile, FAKE_OPERATOR_PROFILE_KEY } from '@/hooks/use-pump-data';
+import { useOperatorProfile, OperatorProfile } from '@/hooks/use-pump-data';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useRouter } from 'next/navigation';
@@ -94,11 +94,11 @@ export default function OperatorProfilePage() {
     }
     
     const onSubmit = async (values: z.infer<typeof profileSchema>) => {
-        if (!user) {
+        if (!user || !firestore) {
              toast({
                 variant: 'destructive',
                 title: 'Error',
-                description: 'User not authenticated.',
+                description: 'User not authenticated or database not available.',
             });
             return;
         }
@@ -106,44 +106,37 @@ export default function OperatorProfilePage() {
         setIsSubmitting(true);
         const finalPumpType = values.pumpType === 'Other' ? values.customPumpType : values.pumpType;
 
-        const profileDataToSave: Partial<OperatorProfile> = {
+        const profileDataToSave: Omit<OperatorProfile, 'uid' | 'name'> = {
             pumpType: finalPumpType,
             dischargeRate: values.dischargeRate,
             motorHP: values.motorHP,
             tankHeight: values.tankHeight,
             tankBaseArea: values.tankBaseArea,
             distributionNetworkDetails: values.distributionNetworkDetails,
-            uid: user.uid,
-            name: user.displayName || 'Unknown Operator'
         };
 
-        // --- FAKE SAVE LOGIC ---
-        // Simulate network delay
-        await new Promise(resolve => setTimeout(resolve, 500));
-
-        console.log("--- FAKE SAVE ---");
-        console.log("Saving operator profile data (simulation):", profileDataToSave);
-        
         try {
-            localStorage.setItem(FAKE_OPERATOR_PROFILE_KEY, JSON.stringify(profileDataToSave));
-            // Trigger storage event to notify other components/hooks
-            window.dispatchEvent(new StorageEvent('storage', {
-                key: FAKE_OPERATOR_PROFILE_KEY,
-                newValue: JSON.stringify(profileDataToSave)
-            }));
-        } catch (e) {
-            console.error("Could not save fake profile to localStorage", e);
+            const profileRef = doc(firestore, 'operatorProfiles', user.uid);
+            await setDoc(profileRef, {
+                ...profileDataToSave,
+                uid: user.uid,
+                name: user.displayName || 'Unknown Operator'
+            }, { merge: true });
+
+            toast({
+                title: 'Profile Updated',
+                description: 'Your pump and tank parameters have been saved.',
+            });
+            router.push('/pump-status');
+        } catch (error: any) {
+            toast({
+                variant: 'destructive',
+                title: 'Error Saving Profile',
+                description: error.message,
+            });
+        } finally {
+            setIsSubmitting(false);
         }
-
-        toast({
-            title: 'Profile Updated (Simulated)',
-            description: 'Your pump and tank parameters have been saved locally.',
-        });
-        
-        setIsSubmitting(false);
-        // --- END FAKE SAVE LOGIC ---
-
-        router.push('/pump-status');
     };
 
     return (

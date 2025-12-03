@@ -1,4 +1,4 @@
-# Firebase Studio
+# 0Firebase Studio
 
 This is a NextJS starter in Firebase Studio.
 

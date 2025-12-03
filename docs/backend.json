@@ -56,7 +56,7 @@
       "type": "object",
       "description": "Represents a district within a state.",
       "properties": {
-        "name": { "type": "string", "description": "Name of the district." }
+        "name": { "type": "string"," "description": "Name of the district." }
       },
       "required": ["name"]
     },

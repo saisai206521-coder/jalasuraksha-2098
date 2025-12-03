@@ -5,7 +5,7 @@
 - Pump Status Monitoring: Log and display pump running hours, on/off status, and performance trends.
 - Water Level Tracking: Manually enter or automatically record tank/reservoir water levels, with alerts for critical levels.
 - Water Quality Analysis: Log portable water test results (pH, turbidity, chlorine, TDS) and trigger alerts for unsafe values.  AI tool suggests potential causes for water quality fluctuations based on historical data and external factors.
-- Leakage Reporting: Report and map leakages, valve status, and damaged pipelines using GPS coordinates. The AI tool assists operators in deciding on the prioritization of repairs by considering various factors, such as affected population size, water loss rate, and the potential impact on water quality.
+- Leakage Reporting: Report and map leakages, valve status, and damaged pipelin7es using GPS coordinates. The AI tool assists operators in deciding on the prioritization of repairs by considering various factors, such as affected population size, water loss rate, and the potential impact on water quality.
 - Maintenance Scheduling: Log complaints, schedule preventive maintenance, assign tasks to field staff, and track completion status.
 - Role-Based Access Control: Implement secure login for different user roles (operator, VWSC member, Gram Panchayat head) with tailored dashboards and access rights.
 - Offline Data Sync: Enable data recording in offline mode, with automatic synchronization when internet connectivity is restored.
