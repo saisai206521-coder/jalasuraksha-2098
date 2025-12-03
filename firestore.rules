@@ -78,11 +78,11 @@ service cloud.firestore {
     /**
      * Alerts:
      * - Any authenticated user can read (get) and list alerts for dashboards/maps.
-     * - Only admins can create, update, or delete alerts.
+     * - Writes are allowed for officials (for seeding/testing).
      */
     match /alerts/{alertId} {
       allow get, list: if isSignedIn();
-      allow write: if hasRole('admin');
+      allow write: if isOfficial();
     }
 
     /**
@@ -104,20 +104,23 @@ service cloud.firestore {
      * Geographical Data (States, Districts, Mandals, Panchayats, Pipelines, Markers):
      * - This entire data hierarchy is publicly readable to allow the Atlas
      *   location selectors and maps to function correctly for all users.
-     * - All write operations are denied from the client to protect data integrity.
-     *   This data should only be managed via a backend admin process.
+     * - Write operations are allowed for officials to enable DB seeding.
      */
     match /states/{stateId} {
-      allow get: if isSignedIn(); // Allow reading a single state document
+      allow get: if isSignedIn(); 
+      allow write: if isOfficial(); // Allow officials to write for seeding
 
       match /districts/{districtId} {
         allow list, get: if isSignedIn();
+        allow write: if isOfficial(); // Allow officials to write for seeding
 
         match /mandals/{mandalId} {
           allow list, get: if isSignedIn();
+          allow write: if isOfficial(); // Allow officials to write for seeding
           
           match /panchayats/{panchayatId} {
             allow list, get: if isSignedIn();
+            allow write: if isOfficial(); // Allow officials to write for seeding
 
             // Schedules can only be modified by a GP Head
             match /supplySchedules/{scheduleId} {
@@ -128,14 +131,10 @@ service cloud.firestore {
             // Allow reads on all collections within a panchayat (pipelines, markers, etc.)
             match /{collection}/{docId} {
               allow get, list: if isSignedIn();
+              allow write: if isOfficial(); // Allow officials to write for seeding
             }
           }
         }
-      }
-      
-      // Deny all writes to the geographical hierarchy from the client
-      match /{path=**} {
-        allow write: if false;
       }
     }
     
