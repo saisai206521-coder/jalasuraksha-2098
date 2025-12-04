@@ -23,7 +23,6 @@ async function getAuthenticatedUser(): Promise<User | null> {
         const decodedToken = await auth.verifySessionCookie(sessionCookie, true);
         const user = await auth.getUser(decodedToken.uid);
         
-        // This is a simplified User object for client-side consumption
         return {
             uid: user.uid,
             email: user.email,
@@ -32,8 +31,6 @@ async function getAuthenticatedUser(): Promise<User | null> {
         } as User;
 
     } catch (error) {
-        // Session cookie is invalid or expired.
-        // Or user not found, etc.
         return null;
     }
 }
@@ -43,8 +40,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const userRole = await getUserRole();
 
   if (!userRole || userRole === 'public_user') {
-    // If no role is selected, or they are a public user, send to login.
-    // The login page will redirect to the correct public/private area.
     redirect('/login');
   }
 
@@ -52,7 +47,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await getAuthenticatedUser();
 
   const userNavProps: UserNavProps = {
-    // Pass the user object to the client component
     user: user,
     translations: {
       profile: t['profile_button'],

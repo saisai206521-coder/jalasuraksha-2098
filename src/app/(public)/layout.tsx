@@ -2,7 +2,7 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 
-import { Sidebar, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { Sidebar, SidebarProvider } from '@/components/ui/sidebar';
 import { Header } from '@/components/layout/header';
 import { SidebarNav } from '@/components/layout/sidebar-nav';
 import { getUserRole } from '@/lib/auth';
@@ -10,24 +10,41 @@ import { getTranslations } from '@/lib/i18n';
 import { UserNavProps } from '@/components/layout/user-nav';
 import { I18nProvider } from '@/components/i18n/i18n-provider';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { getFirebaseAdmin } from '@/lib/firebase-admin';
+import { cookies } from 'next/headers';
+import type { User } from 'firebase/auth';
+
+async function getAuthenticatedUser(): Promise<User | null> {
+    try {
+        const { auth } = getFirebaseAdmin();
+        const cookieStore = cookies();
+        const sessionCookie = cookieStore.get('session')?.value;
+        if (!sessionCookie) return null;
+
+        const decodedToken = await auth.verifySessionCookie(sessionCookie, true);
+        const user = await auth.getUser(decodedToken.uid);
+        
+        return {
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName,
+            photoURL: user.photoURL,
+        } as User;
+
+    } catch (error) {
+        return null;
+    }
+}
+
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const userRole = await getUserRole();
+  const t = await getTranslations();
+  const user = await getAuthenticatedUser();
 
-  // This layout is for public users.
-  // If no role is set, they must go to the login page to select one.
   if (!userRole) {
     redirect('/login');
   }
-
-  // If a role IS set, but it's NOT 'public_user', send them to their own dashboard.
-  if (userRole !== 'public_user') {
-    redirect('/dashboard');
-  }
-
-  // If we've reached here, the user has the 'public_user' role and can see this layout.
-  const t = await getTranslations();
 
   const userNavProps: UserNavProps = {
     translations: {
@@ -35,7 +52,7 @@ export default async function PublicLayout({ children }: { children: React.React
       logout: t['logout_button'],
       logging_out: t['logging_out_button'],
     },
-    user: null, // Public users are anonymous, no user object to pass
+    user: user,
   }
 
   return (
@@ -43,7 +60,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <I18nProvider translations={t}>
         <SidebarProvider>
               <Sidebar>
-                <SidebarNav role={'public_user'} />
+                <SidebarNav role={userRole} />
               </Sidebar>
             <div className="flex flex-col flex-1">
               <Header userNavProps={userNavProps} />

@@ -121,59 +121,41 @@ export const allNavItems: NavItem[] = [
   { path: '/maintenance', title: 'Daily Logbook & Tasks', icon: ClipboardList, translationKey: 'nav_daily_logbook' },
 ];
 
-// Updated to filter out the now-removed atlas page for relevant roles
-export const getNavItemsForRole = (role: UserRole): NavItem[] => {
+export const getNavItemsForRole = (role: UserRole | null): NavItem[] => {
+  if (!role) return [];
+
   const allowedPaths = roles[role].permissions;
   const navItems = allNavItems.filter((item) => {
-      // Hide the fullscreen map link from the sidebar nav itself, but keep the permission
       if (item.path === '/map') return false;
-
-
-      // Do not show profile link in sidebar, it is in the user dropdown
       if (item.path === '/profile') return false;
-      
-      // Do not show the 'new issue' or 'report' pages in the nav, they are accessed from other pages
       if (item.path.endsWith('/new') || item.path.endsWith('/report') || item.path.includes('/edit/') || item.path.includes('[id]')) return false;
-      
       if (item.path.startsWith('/support/')) return false;
 
-
-      // Always show atlas nav item for roles that should have it
-      if(item.path === '/atlas' && ['vwsc', 'gp_head', 'engineer'].includes(role)) {
+      if (item.path === '/atlas' && ['vwsc', 'gp_head', 'engineer'].includes(role)) {
           return true;
       }
       
-      // Special check to only show the correct water quality link for public vs. other users
       if (item.path === '/water-quality') {
-        if(role === 'public_user') {
-          return item.translationKey === 'nav_public_water_quality';
-        } else {
-            // This case should not be hit anymore since the internal page is now /water-quality-inspection
-            return false;
-        }
+        return role === 'public_user';
       }
       
       if (item.path === '/alerts' && role !== 'engineer') {
         return false;
       }
 
-      return allowedPaths.includes(item.path)
+      return allowedPaths.includes(item.path);
   });
 
-  // Sort GP Head nav items
-  if (role === 'gp_head') {
-    const order = ['/dashboard', '/supply-management', '/asset-directory', '/gp-logbook', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'];
-    navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
-  }
+  const sortOrder: { [key in UserRole]?: string[] } = {
+    gp_head: ['/dashboard', '/supply-management', '/asset-directory', '/gp-logbook', '/maintenance', '/all-village-pumps', '/all-village-water-levels', '/water-quality-inspection', '/leakage-approvals', '/atlas', '/analysis', '/photo-locator'],
+    engineer: ['/dashboard', '/atlas', '/alerts', '/analysis', '/leakage-approvals', '/reports', '/maintenance', '/photo-locator'],
+    vwsc: ['/dashboard', '/operator-profile', '/pump-status', '/water-level', '/leakage-reporting', '/water-quality-inspection', '/maintenance', '/atlas', '/photo-locator', '/assessment-analysis'],
+    public_user: ['/home', '/updates', '/issues', '/water-quality', '/assistant', '/support', '/education']
+  };
 
-  if(role === 'engineer') {
-    const order = ['/dashboard', '/atlas', '/alerts', '/analysis', '/leakage-approvals', '/reports', '/maintenance', '/photo-locator'];
-    navItems.sort((a,b) => order.indexOf(a.path) - order.indexOf(b.path));
-  }
-  
-  if (role === 'vwsc') {
-      const order = ['/dashboard', '/operator-profile', '/pump-status', '/water-level', '/leakage-reporting', '/water-quality-inspection', '/maintenance', '/atlas', '/photo-locator', '/assessment-analysis'];
-      navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
+  const order = sortOrder[role];
+  if (order) {
+    navItems.sort((a, b) => order.indexOf(a.path) - order.indexOf(b.path));
   }
 
   return navItems;

@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -17,7 +16,7 @@ import { Separator } from '../ui/separator';
 import { useI18n } from '@/components/i18n/i18n-provider';
 
 type SidebarNavProps = {
-  role: UserRole;
+  role: UserRole | null;
 };
 
 export function SidebarNav({ role }: SidebarNavProps) {
