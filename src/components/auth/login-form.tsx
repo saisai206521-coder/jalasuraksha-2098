@@ -19,9 +19,11 @@ import React, { useState } from 'react';
 import { Input } from '../ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { useFirebase } from '@/firebase';
+import { sendPasswordResetEmail } from 'firebase/auth';
 
 const formSchema = z.object({
-  username: z.string().min(1, { message: 'Username is required' }),
+  username: z.string().email({ message: 'Please enter a valid email address.' }),
   password: z.string().min(1, { message: 'Password is required' }),
 });
 
@@ -29,6 +31,7 @@ export function LoginForm({ role, translations }: { role: UserRole, translations
   const [isPending, startTransition] = React.useTransition();
   const { toast } = useToast();
   const [showPassword, setShowPassword] = useState(false);
+  const { auth } = useFirebase();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -38,8 +41,6 @@ export function LoginForm({ role, translations }: { role: UserRole, translations
     },
   });
 
-  // This form submission is now only for setting the role cookie and redirecting.
-  // The actual Firebase sign-in happens automatically on the client.
   function onSubmit(values: z.infer<typeof formSchema>) {
     startTransition(async () => {
       // The redirect() in setRoleAndRedirect throws an error that was being
@@ -55,17 +56,42 @@ export function LoginForm({ role, translations }: { role: UserRole, translations
     });
   }
 
+  const handlePasswordReset = async () => {
+    const email = form.getValues('username');
+    if (!email) {
+        form.trigger('username');
+        return;
+    }
+
+    startTransition(async () => {
+        try {
+            await sendPasswordResetEmail(auth, email);
+            toast({
+                title: 'Password Reset Email Sent',
+                description: `An email has been sent to ${email} with instructions to reset your password.`,
+            });
+        } catch (error: any) {
+            console.error("Password Reset Error:", error);
+            toast({
+                variant: 'destructive',
+                title: 'Error Sending Email',
+                description: 'Could not send password reset email. Please check the email address and try again.',
+            });
+        }
+    });
+  };
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField
           control={form.control}
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{translations['username_label']}</FormLabel>
+              <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input placeholder={translations['username_placeholder']} {...field} disabled={isPending} />
+                <Input placeholder="your.email@example.com" {...field} disabled={isPending} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -96,9 +122,14 @@ export function LoginForm({ role, translations }: { role: UserRole, translations
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full" disabled={isPending}>
-          {isPending ? <><Loader2 className="mr-2" /> {translations['signing_in_button']}</> : translations['sign_in_button']}
-        </Button>
+        <div className="space-y-2">
+            <Button type="submit" className="w-full" disabled={isPending}>
+              {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {translations['signing_in_button']}</> : translations['sign_in_button']}
+            </Button>
+            <Button type="button" variant="link" className="w-full text-xs" onClick={handlePasswordReset} disabled={isPending}>
+                Forgot Password?
+            </Button>
+        </div>
       </form>
     </Form>
   );
