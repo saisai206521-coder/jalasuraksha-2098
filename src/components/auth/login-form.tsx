@@ -60,6 +60,11 @@ export function LoginForm({ role, translations }: { role: UserRole, translations
     const email = form.getValues('username');
     if (!email) {
         form.trigger('username');
+        toast({
+            variant: 'destructive',
+            title: 'Email is required',
+            description: 'Please enter your email address to reset your password.',
+        });
         return;
     }
 
