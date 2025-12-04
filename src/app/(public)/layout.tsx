@@ -18,10 +18,10 @@ async function getAuthenticatedUser(): Promise<User | null> {
     try {
         const { auth } = getFirebaseAdmin();
         const cookieStore = cookies();
-        const sessionCookie = cookieStore.get('session')?.value;
-        if (!sessionCookie) return null;
+        const sessionCookie = cookieStore.get('session');
+        if (!sessionCookie?.value) return null;
 
-        const decodedToken = await auth.verifySessionCookie(sessionCookie, true);
+        const decodedToken = await auth.verifySessionCookie(sessionCookie.value, true);
         const user = await auth.getUser(decodedToken.uid);
         
         return {
