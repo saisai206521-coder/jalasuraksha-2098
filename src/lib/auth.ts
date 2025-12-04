@@ -69,7 +69,7 @@ export async function signUpWithEmail(email: string, password: string, role: Use
     await db.collection('users').doc(userRecord.uid).set({
       uid: userRecord.uid,
       email: userRecord.email,
-      name: displayName,
+      displayName: displayName,
       role: role,
       createdAt: FieldValue.serverTimestamp(),
     });
@@ -102,7 +102,7 @@ export async function updateUserProfile(uid: string, data: { displayName?: strin
     });
 
     await db.collection('users').doc(uid).set({
-      ...(data.displayName && { name: data.displayName }),
+      ...(data.displayName && { displayName: data.displayName }),
     }, { merge: true });
 
     revalidatePath('/(app)/profile', 'page');

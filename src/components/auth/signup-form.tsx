@@ -21,6 +21,7 @@ import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { signUpWithEmail } from '@/lib/auth';
 
 const formSchema = z.object({
+  displayName: z.string().min(2, 'Name must be at least 2 characters.'),
   email: z.string().email({ message: 'Please enter a valid email.' }),
   password: z.string().min(6, { message: 'Password must be at least 6 characters.' }),
 });
@@ -33,6 +34,7 @@ export function SignUpForm({ role, translations }: { role: UserRole, translation
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      displayName: '',
       email: '',
       password: '',
     },
@@ -40,7 +42,7 @@ export function SignUpForm({ role, translations }: { role: UserRole, translation
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     startTransition(async () => {
-      const result = await signUpWithEmail(values.email, values.password, role);
+      const result = await signUpWithEmail(values.email, values.password, role, values.displayName);
       
       if (result.error) {
         toast({
@@ -61,7 +63,20 @@ export function SignUpForm({ role, translations }: { role: UserRole, translation
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="displayName"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Full Name</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter your full name" {...field} disabled={isPending} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="email"
@@ -101,7 +116,7 @@ export function SignUpForm({ role, translations }: { role: UserRole, translation
           )}
         />
         <Button type="submit" className="w-full" disabled={isPending}>
-          {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Signing Up...</> : 'Sign Up'}
+          {isPending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Signing Up...</> : 'Create Account'}
         </Button>
       </form>
     </Form>

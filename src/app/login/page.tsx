@@ -41,7 +41,7 @@ async function handleGoogleSignIn(auth: any, firestore: any, role: UserRole, toa
             await setDoc(userRef, {
                 uid: user.uid,
                 email: user.email,
-                name: user.displayName,
+                displayName: user.displayName,
                 role: role,
                 createdAt: serverTimestamp(),
             });
